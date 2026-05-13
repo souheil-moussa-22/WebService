@@ -14,7 +14,14 @@ const MARK_READ = gql`
 `;
 
 export default function NotificationsPage() {
-  const user = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('user') || '{}') : {};
+  let user: { id?: string } = {};
+  if (typeof window !== 'undefined') {
+    try {
+      user = JSON.parse(localStorage.getItem('user') || '{}');
+    } catch {
+      user = {};
+    }
+  }
   const { data, loading, refetch } = useQuery(NOTIFICATIONS, { variables: { userId: user.id || '' }, skip: !user.id });
   const [markAsRead] = useMutation(MARK_READ);
 

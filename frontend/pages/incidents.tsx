@@ -39,13 +39,13 @@ export default function IncidentsPage() {
     refetch();
   };
 
-  const typeColors: any = {
+  const typeColors: Record<string, string> = {
     ACCIDENT: 'bg-red-100 text-red-800',
     ROADWORK: 'bg-blue-100 text-blue-800',
     CLOSED_ROAD: 'bg-gray-100 text-gray-800',
     TRAFFIC_JAM: 'bg-yellow-100 text-yellow-800',
   };
-  const statusColors: any = {
+  const statusColors: Record<string, string> = {
     REPORTED: 'bg-orange-100 text-orange-800',
     IN_PROGRESS: 'bg-blue-100 text-blue-800',
     RESOLVED: 'bg-green-100 text-green-800',
@@ -67,8 +67,8 @@ export default function IncidentsPage() {
                 {['ACCIDENT', 'ROADWORK', 'CLOSED_ROAD', 'TRAFFIC_JAM'].map(t => <option key={t}>{t}</option>)}
               </select>
               <div className="grid grid-cols-2 gap-2">
-                <input type="number" placeholder="Latitude" step="any" onChange={e => setForm({ ...form, latitude: parseFloat(e.target.value) })} className="border rounded-lg px-3 py-2" />
-                <input type="number" placeholder="Longitude" step="any" onChange={e => setForm({ ...form, longitude: parseFloat(e.target.value) })} className="border rounded-lg px-3 py-2" />
+                <input type="number" placeholder="Latitude" step="any" min="-90" max="90" required onChange={e => setForm({ ...form, latitude: parseFloat(e.target.value) })} className="border rounded-lg px-3 py-2" />
+                <input type="number" placeholder="Longitude" step="any" min="-180" max="180" required onChange={e => setForm({ ...form, longitude: parseFloat(e.target.value) })} className="border rounded-lg px-3 py-2" />
               </div>
             </div>
             <button type="submit" className="bg-blue-600 text-white px-6 py-2 rounded-lg">Report</button>

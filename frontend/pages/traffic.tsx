@@ -8,7 +8,7 @@ const ZONES = gql`
 export default function TrafficPage() {
   const { data, loading } = useQuery(ZONES, { pollInterval: 10000 });
 
-  const levelColors: any = {
+  const levelColors: Record<string, string> = {
     HIGH: 'bg-red-100 text-red-800',
     MEDIUM: 'bg-yellow-100 text-yellow-800',
     LOW: 'bg-green-100 text-green-800',

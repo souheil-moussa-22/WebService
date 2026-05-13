@@ -26,7 +26,7 @@ export default function VehiclesPage() {
     refetch();
   };
 
-  const statusColors: any = {
+  const statusColors: Record<string, string> = {
     ACTIVE: 'bg-green-100 text-green-800',
     INACTIVE: 'bg-gray-100 text-gray-800',
     MAINTENANCE: 'bg-yellow-100 text-yellow-800',

@@ -1,5 +1,5 @@
 import { InputType, Field, ID, Float } from '@nestjs/graphql';
-import { IsString } from 'class-validator';
+import { IsString, Min, Max } from 'class-validator';
 
 @InputType()
 export class UpdateTrafficLevelInput {
@@ -8,9 +8,7 @@ export class UpdateTrafficLevelInput {
   zoneId: string;
 
   @Field(() => Float)
+  @Min(0)
+  @Max(1)
   density: number;
-
-  @Field()
-  @IsString()
-  level: string;
 }
