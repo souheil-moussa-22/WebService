@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum IncidentType {
+  ACCIDENT
+  ROADWORK
+  CLOSED_ROAD
+  TRAFFIC_JAM
+}
+
+enum IncidentStatus {
+  REPORTED
+  IN_PROGRESS
+  RESOLVED
+}
+
+model Incident {
+  id          String         @id @default(cuid())
+  title       String
+  description String
+  type        IncidentType
+  status      IncidentStatus @default(REPORTED)
+  latitude    Float
+  longitude   Float
+  createdAt   DateTime       @default(now())
+}
