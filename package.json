@@ -1,0 +1,26 @@
+{
+  "name": "smart-traffic-platform",
+  "version": "1.0.0",
+  "description": "Smart Urban Traffic Management Platform",
+  "private": true,
+  "workspaces": [
+    "services/auth-service",
+    "services/vehicle-service",
+    "services/traffic-service",
+    "services/incident-service",
+    "services/notification-service",
+    "gateway",
+    "frontend"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "test": "jest",
+    "build": "npm run build -w",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "jest": "^29.0.0"
+  }
+}

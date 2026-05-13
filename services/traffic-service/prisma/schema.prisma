@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TrafficLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model TrafficZone {
+  id          String       @id @default(cuid())
+  name        String
+  coordinates String
+  density     Float        @default(0)
+  level       TrafficLevel @default(LOW)
+  updatedAt   DateTime     @updatedAt
+}
