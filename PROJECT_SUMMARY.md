@@ -48,8 +48,8 @@ Successfully created a complete microservices-based Smart Urban Traffic Manageme
 
 ### 4. Incident Service (Port 3004)
 - Incident reporting and lifecycle management
-- Incident types: ACCIDENT, CONSTRUCTION, CONGESTION, EVENT, WEATHER
-- Incident status tracking: ACTIVE, RESOLVED, CLOSED
+- Incident types: ACCIDENT, ROADWORK, CLOSED_ROAD, TRAFFIC_JAM
+- Incident status tracking: REPORTED, IN_PROGRESS, RESOLVED
 - **Files**: 21 files
 - **Key Components**:
   - IncidentService, IncidentResolver
@@ -153,7 +153,7 @@ WebService/
 - **Incident**: id, type (ACCIDENT/CONSTRUCTION/CONGESTION/EVENT/WEATHER), location, description, status (ACTIVE/RESOLVED/CLOSED), createdAt, updatedAt, startTime, endTime
 
 ### Notification Service
-- **Notification**: id, userId, type (ALERT/WARNING/INFO), message, read, createdAt
+- **Notification**: id, userId, ), message, read, createdAt
 
 ## Getting Started
 

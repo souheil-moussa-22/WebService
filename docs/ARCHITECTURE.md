@@ -24,7 +24,7 @@ A microservices-based platform for real-time traffic monitoring and management u
 
 #### 4. Incident Service (Port 3004)
 - Incident reporting and tracking
-- Incident types: ACCIDENT, CONSTRUCTION, CONGESTION, EVENT, WEATHER
+- Incident types: ACCIDENT, ROADWORK, CLOSED_ROAD, TRAFFIC_JAM
 - Incident lifecycle management
 
 #### 5. Notification Service (Port 3005)
