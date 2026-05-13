@@ -9,26 +9,24 @@ datasource db {
 
 enum IncidentType {
   ACCIDENT
-  CONSTRUCTION
-  CONGESTION
-  EVENT
-  WEATHER
+  ROADWORK
+  CLOSED_ROAD
+  TRAFFIC_JAM
 }
 
 enum IncidentStatus {
-  ACTIVE
+  REPORTED
+  IN_PROGRESS
   RESOLVED
-  CLOSED
 }
 
 model Incident {
-  id          String          @id @default(cuid())
-  type        IncidentType
-  location    String
+  id          String         @id @default(cuid())
+  title       String
   description String
-  status      IncidentStatus  @default(ACTIVE)
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-  startTime   DateTime
-  endTime     DateTime?
+  type        IncidentType
+  status      IncidentStatus @default(REPORTED)
+  latitude    Float
+  longitude   Float
+  createdAt   DateTime       @default(now())
 }

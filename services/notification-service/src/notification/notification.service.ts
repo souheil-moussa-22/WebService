@@ -1,17 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class NotificationService {
   constructor(private prisma: PrismaService) {}
 
-  async createNotification(userId: string, type: string, message: string) {
-    return this.prisma.notification.create({
-      data: { userId, type, message },
-    });
-  }
-
-  async getNotificationsByUser(userId: string) {
+  async findByUser(userId: string) {
     return this.prisma.notification.findMany({
       where: { userId },
       orderBy: { createdAt: 'desc' },
@@ -19,13 +13,10 @@ export class NotificationService {
   }
 
   async markAsRead(id: string) {
-    return this.prisma.notification.update({
-      where: { id },
-      data: { read: true },
-    });
+    return this.prisma.notification.update({ where: { id }, data: { isRead: true } });
   }
 
-  async deleteNotification(id: string) {
-    return this.prisma.notification.delete({ where: { id } });
+  async create(userId: string, title: string, message: string) {
+    return this.prisma.notification.create({ data: { userId, title, message } });
   }
 }

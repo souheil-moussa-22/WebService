@@ -1,21 +1,23 @@
-import { InputType, Field } from '@nestjs/graphql';
-import { IsString, IsISO8601 } from 'class-validator';
+import { InputType, Field, Float } from '@nestjs/graphql';
+import { IsString } from 'class-validator';
 
 @InputType()
 export class CreateIncidentInput {
   @Field()
   @IsString()
-  type: string;
-
-  @Field()
-  @IsString()
-  location: string;
+  title: string;
 
   @Field()
   @IsString()
   description: string;
 
   @Field()
-  @IsISO8601()
-  startTime: string;
+  @IsString()
+  type: string;
+
+  @Field(() => Float)
+  latitude: number;
+
+  @Field(() => Float)
+  longitude: number;
 }

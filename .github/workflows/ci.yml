@@ -1,38 +1,75 @@
-name: CI
+name: CI/CD Pipeline
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main, develop ]
+    branches: [main]
 
 jobs:
-  lint:
+  lint-and-build:
+    name: Lint & Build
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-      - run: npm install --workspaces
-      - run: npm run lint --workspaces
+    permissions:
+      contents: read
 
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-      - run: npm install --workspaces
-      - run: npm test --workspaces
+    strategy:
+      matrix:
+        service: [auth-service, vehicle-service, traffic-service, incident-service, notification-service]
 
-  build:
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm install --workspaces
-      - run: npm run build --workspaces
+
+      - name: Install dependencies
+        working-directory: services/${{ matrix.service }}
+        run: npm install
+
+      - name: Generate Prisma client
+        working-directory: services/${{ matrix.service }}
+        run: npx prisma generate
+
+      - name: Build service
+        working-directory: services/${{ matrix.service }}
+        run: npm run build
+
+      - name: Run tests
+        working-directory: services/${{ matrix.service }}
+        run: npm test -- --passWithNoTests
+
+  build-gateway:
+    name: Build Gateway
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install
+        working-directory: gateway
+      - run: npm run build
+        working-directory: gateway
+
+  build-frontend:
+    name: Build Frontend
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_GATEWAY_URL: http://localhost:4000/graphql

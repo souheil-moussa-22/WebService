@@ -2,7 +2,7 @@ import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
 import { IncidentService } from './incident.service';
 import { Incident } from './entities/incident.entity';
 import { CreateIncidentInput } from './dto/create-incident.input';
-import { UpdateIncidentInput } from './dto/update-incident.input';
+import { FilterIncidentInput } from './dto/filter-incident.input';
 
 @Resolver(() => Incident)
 export class IncidentResolver {
@@ -14,22 +14,15 @@ export class IncidentResolver {
   }
 
   @Query(() => [Incident])
-  async incidents(): Promise<Incident[]> {
-    return this.incidentService.findAll();
-  }
-
-  @Query(() => Incident)
-  async incidentById(@Args('id', { type: () => ID }) id: string): Promise<Incident> {
-    return this.incidentService.findById(id);
+  async incidents(@Args('filter', { nullable: true }) filter?: FilterIncidentInput): Promise<Incident[]> {
+    return this.incidentService.findAll(filter);
   }
 
   @Mutation(() => Incident)
-  async updateIncident(@Args('input') input: UpdateIncidentInput): Promise<Incident> {
-    return this.incidentService.updateIncident(input);
-  }
-
-  @Query(() => [Incident])
-  async activeIncidents(): Promise<Incident[]> {
-    return this.incidentService.getActiveIncidents();
+  async updateIncidentStatus(
+    @Args('id', { type: () => ID }) id: string,
+    @Args('status') status: string,
+  ): Promise<Incident> {
+    return this.incidentService.updateStatus(id, status);
   }
 }

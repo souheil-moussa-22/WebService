@@ -1,4 +1,4 @@
-import { ObjectType, Field, ID } from '@nestjs/graphql';
+import { ObjectType, Field, ID, Float } from '@nestjs/graphql';
 
 @ObjectType()
 export class Incident {
@@ -6,26 +6,23 @@ export class Incident {
   id: string;
 
   @Field()
-  type: string;
-
-  @Field()
-  location: string;
+  title: string;
 
   @Field()
   description: string;
 
   @Field()
+  type: string;
+
+  @Field()
   status: string;
+
+  @Field(() => Float)
+  latitude: number;
+
+  @Field(() => Float)
+  longitude: number;
 
   @Field()
   createdAt: Date;
-
-  @Field()
-  updatedAt: Date;
-
-  @Field()
-  startTime: Date;
-
-  @Field({ nullable: true })
-  endTime?: Date;
 }

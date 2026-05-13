@@ -6,17 +6,17 @@ export class Notification {
   id: string;
 
   @Field()
-  userId: string;
-
-  @Field()
-  type: string;
+  title: string;
 
   @Field()
   message: string;
 
   @Field()
-  read: boolean;
+  isRead: boolean;
 
   @Field()
   createdAt: Date;
+
+  @Field()
+  userId: string;
 }
